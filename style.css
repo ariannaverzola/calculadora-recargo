@@ -1,0 +1,406 @@
+:root {
+  --navy: #2b3f5d;
+  --navy-dark: #1f3048;
+  --green: #2f9a6a;
+  --green-dark: #247d55;
+  --surface: #ffffff;
+  --background: #f3f6fa;
+  --text: #172033;
+  --muted: #6b7280;
+  --border: rgba(23, 32, 51, 0.12);
+  --shadow: 0 16px 38px rgba(25, 38, 60, 0.12);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    linear-gradient(
+      180deg,
+      var(--navy) 0,
+      var(--navy) 330px,
+      var(--background) 330px
+    );
+}
+
+.app-title {
+  color: #ffffff;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.app-subtitle {
+  max-width: 650px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.main-card,
+.comment-card,
+.result-card {
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.main-card {
+  border-top: 6px solid var(--green);
+}
+
+.calculator-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(47, 154, 106, 0.12);
+  color: var(--green);
+  font-size: 1.35rem;
+}
+
+.form-control,
+.input-group-text {
+  border-color: var(--border);
+}
+
+.form-control,
+.input-group-text,
+.percentage-option,
+.btn {
+  border-radius: 14px;
+}
+
+.input-group > .input-group-text {
+  border-radius: 14px 0 0 14px;
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+.input-group > .form-control {
+  border-radius: 0 14px 14px 0;
+}
+
+.form-control:focus {
+  border-color: rgba(43, 63, 93, 0.45);
+  box-shadow: 0 0 0 0.25rem rgba(43, 63, 93, 0.13);
+}
+
+.invalid-feedback {
+  min-height: 20px;
+  margin-top: 6px;
+}
+
+/* Selector de porcentajes */
+
+.percentage-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.percentage-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px;
+  border: 2px solid var(--navy);
+  background: #ffffff;
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.percentage-option:hover {
+  background: rgba(43, 63, 93, 0.07);
+  border-color: var(--navy-dark);
+  color: var(--navy-dark);
+}
+
+.percentage-option:active {
+  transform: scale(0.99);
+}
+
+.btn-check:focus-visible + .percentage-option {
+  outline: 3px solid rgba(43, 63, 93, 0.28);
+  outline-offset: 3px;
+}
+
+.btn-check:checked + .percentage-option {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(43, 63, 93, 0.22);
+}
+
+/* Botón Calcular */
+
+.btn-calculate {
+  min-height: 56px;
+  background: var(--navy);
+  border: 2px solid var(--navy);
+  color: #ffffff;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-calculate:hover,
+.btn-calculate:focus {
+  background: var(--navy-dark);
+  border-color: var(--navy-dark);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(43, 63, 93, 0.2);
+}
+
+.btn-calculate:active {
+  transform: scale(0.995);
+}
+
+/* Resultados */
+
+.result-card {
+  background: var(--surface);
+  border-left: 5px solid var(--navy);
+}
+
+.result-card-total {
+  border-left-color: var(--green);
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.result-value {
+  margin-top: 8px;
+  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+/* Comentario */
+
+.comment-card {
+  margin-bottom: 2rem;
+  background: var(--surface);
+}
+
+/*
+ * Título y subtítulo a la izquierda.
+ * Botón situado a la derecha.
+ */
+.comment-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.comment-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.comment-heading h2 {
+  color: var(--text);
+}
+
+.comment-heading p {
+  color: var(--muted);
+}
+
+/* Botón de copiar */
+
+.btn-copy {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn-copy:hover,
+.btn-copy:focus {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(47, 154, 106, 0.2);
+}
+
+.btn-copy:active {
+  transform: scale(0.99);
+}
+
+/* Caja de comentario */
+
+.comment-box {
+  display: block;
+  width: 100%;
+  min-height: 230px;
+  padding: 18px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.comment-box[readonly] {
+  cursor: text;
+}
+
+.copy-feedback {
+  min-height: 24px;
+  color: var(--green-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Responsive móvil */
+
+@media (max-width: 575.98px) {
+  .app-shell {
+    background:
+      linear-gradient(
+        180deg,
+        var(--navy) 0,
+        var(--navy) 290px,
+        var(--background) 290px
+      );
+  }
+
+  .container {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .main-card,
+  .comment-card,
+  .result-card {
+    border-radius: 16px;
+  }
+
+  .calculator-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .percentage-selector {
+    gap: 8px;
+  }
+
+  .percentage-option {
+    min-height: 52px;
+    padding: 12px;
+  }
+
+  /*
+   * En móvil se mantiene el título a la izquierda
+   * y el botón a la derecha mientras haya espacio.
+   */
+  .comment-header {
+    gap: 10px;
+  }
+
+  .comment-heading h2 {
+    font-size: 1.1rem;
+  }
+
+  .comment-heading p {
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .btn-copy {
+    min-height: 42px;
+    padding: 8px 11px;
+    font-size: 0.84rem;
+  }
+
+  .comment-box {
+    min-height: 290px;
+    padding: 15px;
+    font-size: 0.95rem;
+  }
+}
+
+/*
+ * En pantallas muy pequeñas el botón pasa debajo
+ * para evitar que se corte el contenido.
+ */
+@media (max-width: 390px) {
+  .comment-header {
+    flex-direction: column;
+  }
+
+  .btn-copy {
+    width: 100%;
+  }
+}
+
+/* Responsive tablet y ordenador */
+
+@media (min-width: 768px) {
+  .result-card .card-body {
+    padding: 1.5rem;
+  }
+}

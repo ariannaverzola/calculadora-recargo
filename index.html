@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>Calculadora de recargo</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <div class="container py-4 py-md-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-8">
+
+            <header class="text-center mb-4 mb-md-5">
+              <h1 class="app-title mb-3">
+                Calculadora de recargo
+              </h1>
+
+              <p class="app-subtitle mx-auto mb-0">
+                Calcula el recargo del 4% o 5% y genera el comentario para informar al cliente.
+              </p>
+            </header>
+
+            <section class="card main-card">
+              <div class="card-body p-4 p-md-5">
+
+                <div class="d-flex align-items-start gap-3 mb-4">
+                  <div class="calculator-icon" aria-hidden="true">
+                    <i class="bi bi-calculator"></i>
+                  </div>
+
+                  <div>
+                    <h2 class="h3 fw-bold mb-1">
+                      Datos de la gestión
+                    </h2>
+
+                    <p class="text-secondary mb-0">
+                      Introduce el importe y selecciona el porcentaje.
+                    </p>
+                  </div>
+                </div>
+
+                <form id="calculatorForm" novalidate>
+
+                  <div class="mb-4">
+                    <label
+                      for="amount"
+                      class="form-label fw-semibold"
+                    >
+                      Importe pendiente
+                    </label>
+
+                    <div class="input-group input-group-lg">
+                      <span class="input-group-text">€</span>
+
+                      <input
+                        id="amount"
+                        name="amount"
+                        type="text"
+                        class="form-control"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        placeholder="1200,00"
+                        aria-describedby="amountHelp"
+                        required
+                      />
+                    </div>
+
+                    <div
+                      id="amountHelp"
+                      class="form-text"
+                    >
+                      Puedes escribir el importe con coma o punto decimal.
+                    </div>
+
+                    <div
+                      id="amountError"
+                      class="invalid-feedback d-block"
+                      aria-live="polite"
+                    ></div>
+                  </div>
+
+                  <fieldset class="mb-4">
+                    <legend class="form-label fw-semibold">
+                      Porcentaje de recargo
+                    </legend>
+
+                    <div class="percentage-selector">
+
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="percentage"
+                        id="percentage4"
+                        value="4"
+                        autocomplete="off"
+                        checked
+                      />
+
+                      <label
+                        class="percentage-option"
+                        for="percentage4"
+                      >
+                        4%
+                      </label>
+
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="percentage"
+                        id="percentage5"
+                        value="5"
+                        autocomplete="off"
+                      />
+
+                      <label
+                        class="percentage-option"
+                        for="percentage5"
+                      >
+                        5%
+                      </label>
+
+                    </div>
+                  </fieldset>
+
+                  <button
+                    type="submit"
+                    class="btn btn-calculate btn-lg w-100"
+                  >
+                    <i class="bi bi-calculator-fill me-2"></i>
+                    Calcular
+                  </button>
+
+                </form>
+              </div>
+            </section>
+
+            <section
+              id="resultsSection"
+              class="mt-4 d-none"
+              aria-live="polite"
+            >
+              <div class="row g-3">
+
+                <div class="col-12 col-md-4">
+                  <article class="card result-card h-100">
+                    <div class="card-body">
+                      <div class="result-label">
+                        Importe pendiente
+                      </div>
+
+                      <div
+                        id="originalAmount"
+                        class="result-value"
+                      >
+                        0,00 €
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <article class="card result-card h-100">
+                    <div class="card-body">
+                      <div class="result-label">
+                        Recargo
+                        <span id="percentageLabel">4%</span>
+                      </div>
+
+                      <div
+                        id="surchargeAmount"
+                        class="result-value"
+                      >
+                        0,00 €
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <article class="card result-card result-card-total h-100">
+                    <div class="card-body">
+                      <div class="result-label">
+                        Total siguiente cuota
+                      </div>
+
+                      <div
+                        id="totalAmount"
+                        class="result-value"
+                      >
+                        0,00 €
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+              </div>
+
+              <!-- COMENTARIO DE LA GESTIÓN -->
+              <article class="card comment-card mt-4">
+                <div class="card-body p-4 p-md-5">
+
+                  <div class="comment-header">
+                    <div class="comment-heading">
+                      <h2 class="h4 fw-bold mb-1">
+                        Comentario de la gestión
+                      </h2>
+
+                      <p class="text-secondary mb-0">
+                        Texto preparado para copiar en la aplicación.
+                      </p>
+                    </div>
+
+                    <button
+                      id="copyButton"
+                      type="button"
+                      class="btn btn-copy"
+                    >
+                      <i class="bi bi-copy me-2"></i>
+                      Copiar comentario
+                    </button>
+                  </div>
+
+                  <label
+                    for="customerComment"
+                    class="visually-hidden"
+                  >
+                    Comentario para el cliente
+                  </label>
+
+                  <textarea
+                    id="customerComment"
+                    class="form-control comment-box"
+                    rows="9"
+                    readonly
+                  ></textarea>
+
+                  <div
+                    id="copyFeedback"
+                    class="copy-feedback mt-2"
+                    aria-live="polite"
+                  ></div>
+
+                </div>
+              </article>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
